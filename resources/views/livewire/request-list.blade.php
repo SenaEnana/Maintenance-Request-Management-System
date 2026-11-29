@@ -101,3 +101,10 @@
             </table>
         </div>
 
+        @if ($requests->hasPages())
+            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+                {{ $requests->links() }}
+            </div>
+        @endif
+    </div>
+</div>
