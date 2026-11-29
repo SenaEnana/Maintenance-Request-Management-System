@@ -11,3 +11,17 @@
         </a>
     </div>
 
+    <!-- Filters & Search -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-1.5">
+            @foreach(['all' => 'All', 'Pending' => 'Pending', 'Completed' => 'Completed'] as $value => $label)
+                <button wire:click="$set('statusFilter', '{{ $value }}')"
+                        @class([
+                            'px-3 py-1.5 rounded-lg text-xs font-medium transition',
+                            'bg-indigo-600 text-white shadow-sm' => $statusFilter === $value,
+                            'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' => $statusFilter !== $value,
+                        ])>
+                    {{ $label }}
+                </button>
+            @endforeach
+        </div>
