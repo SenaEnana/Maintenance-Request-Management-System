@@ -10,7 +10,6 @@
         </a>
     </div>
 
-    <!-- Filters & Search -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="flex items-center gap-1.5">
             @foreach(['all' => 'All', 'Pending' => 'Pending', 'Completed' => 'Completed'] as $value => $label)
