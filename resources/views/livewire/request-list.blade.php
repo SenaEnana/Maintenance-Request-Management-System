@@ -33,7 +33,6 @@
         </div>
     </div>
 
-    <!-- Requests Table -->
     <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
