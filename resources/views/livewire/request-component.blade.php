@@ -68,3 +68,17 @@
                 @enderror
             </div>
         </div>
+
+        <div>
+            <label for="description" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                Description
+            </label>
+            <textarea id="description"
+                      rows="4"
+                      wire:model="description"
+                      placeholder="Describe the issue or maintenance needed..."
+                      class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"></textarea>
+            @error('description')
+                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+            @enderror
+        </div>
