@@ -25,10 +25,10 @@
                     route="{{ route('dashboard') }}" />
 
                 <x-layout.sub.sidebar-collapse id="catalog" label="{{ __('Setup & Catalog') }}" icon="fa-solid fa-sliders">
-                    <x-layout.sub.sidebar-collapse-item label="{{ __('Job Types') }}" route="/jobTypes" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Job Types') }}" route="/job-types" />
                     <x-layout.sub.sidebar-collapse-item label="{{ __('Equipment') }}" route="/equipments" />
-                    <x-layout.sub.sidebar-collapse-item label="{{ __('Service Locations') }}" route="/serviceLocation" />
-                    <x-layout.sub.sidebar-collapse-item label="{{ __('Request Types') }}" route="/requestType" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Service Locations') }}" route="/service-locations" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Request Types') }}" route="/request-types" />
                 </x-layout.sub.sidebar-collapse>
 
                 <x-layout.sub.sidebar-collapse id="operations" label="{{ __('Operations') }}" icon="fa-solid fa-clipboard-list">
@@ -43,9 +43,9 @@
                     Directories
                 </p>
                 <ul class="space-y-1.5">
-                    <x-layout.sub.sidebar-item label="{{ __('Customers') }}" icon="fa-solid fa-users" route="/customerList" />
-                    <x-layout.sub.sidebar-item label="{{ __('Technicians') }}" icon="fa-solid fa-user-gear" route="/technicianList" />
-                    <x-layout.sub.sidebar-item label="{{ __('Maintenance Requests') }}" icon="fa-solid fa-wrench" route="/requestList" />
+                    <x-layout.sub.sidebar-item label="{{ __('Customers') }}" icon="fa-solid fa-users" route="/customer-list" />
+                    <x-layout.sub.sidebar-item label="{{ __('Technicians') }}" icon="fa-solid fa-user-gear" route="/technician-list" />
+                    <x-layout.sub.sidebar-item label="{{ __('Maintenance Requests') }}" icon="fa-solid fa-wrench" route="/request-list" />
                 </ul>
             </div>
         </div>
