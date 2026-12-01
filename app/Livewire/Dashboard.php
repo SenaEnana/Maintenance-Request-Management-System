@@ -41,3 +41,4 @@ class Dashboard extends Component
         return view('livewire.dashboard')->layout('layouts.app');
     }
 }
+
