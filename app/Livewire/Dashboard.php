@@ -2,42 +2,37 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Customer;
-use App\Models\Technician;
 use App\Models\MaintenanceRequest;
+use App\Models\Technician;
+use Livewire\Component;
 
 class Dashboard extends Component
 {
-
-    public $customerCount;
-    public $technicianCount;
-    public $maintenanceRequestCount;
-    public $recentRequests;
-
     public function render()
     {
-
-        $this->customerCount = Customer::count();
-        $this->technicianCount = Technician::count();
-        $this->maintenanceRequestCount = MaintenanceRequest::count();
-        $this->recentRequests = MaintenanceRequest::with('customer', 'requestType')
+        $recentRequests = MaintenanceRequest::with(['customer', 'requestType'])
             ->latest()
-            ->take(5)
+            ->take(6)
             ->get();
 
-        // Prepare data for the graph (e.g., number of maintenance requests per customer)
-        // $this->requestsData = MaintenanceRequest::select('customer_id', \DB::raw('count(*) as total'))
-        //     ->groupBy('customer_id')
-        //     ->with('customer')
-        //     ->get()
-        //     ->map(function($request) {
-        //         return [
-        //             'customer' => $request->customer->first_name,
-        //             'total' => $request->total
-        //         ];
-        //     });
+        $customerRequestCounts = MaintenanceRequest::query()
+            ->selectRaw('customer_id, COUNT(*) as total')
+            ->groupBy('customer_id')
+            ->with('customer:id,first_name,last_name')
+            ->get()
+            ->map(fn ($row) => [
+                'label' => trim(($row->customer->first_name ?? 'Unknown') . ' ' . ($row->customer->last_name ?? '')),
+                'total' => (int) $row->total,
+            ]);
 
-        return view('livewire.dashboard')->layout('layouts.app');
+        return view('livewire.dashboard', [
+            'customerCount' => Customer::count(),
+            'technicianCount' => Technician::count(),
+            'maintenanceRequestCount' => MaintenanceRequest::count(),
+            'pendingCount' => MaintenanceRequest::where('status', 'Pending')->count(),
+            'recentRequests' => $recentRequests,
+            'customerRequestCounts' => $customerRequestCounts,
+        ])->layout('layouts.app');
     }
 }
