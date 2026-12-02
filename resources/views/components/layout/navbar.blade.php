@@ -14,3 +14,11 @@
                 <span class="sr-only">Toggle sidebar</span>
             </button>
 
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
+                <span class="h-8 w-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold">
+                    M
+                </span>
+                <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">MRM</span>
+            </a>
+        </div>
+
