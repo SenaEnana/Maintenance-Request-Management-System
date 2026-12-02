@@ -7,3 +7,10 @@
                 <i class="fas fa-bars text-base"></i>
                 <span class="sr-only">Toggle sidebar</span>
             </button>
+
+            <button x-on:click="$store.showSidebar.toggle()"
+                    class="hidden lg:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+                <i class="fas fa-bars text-base"></i>
+                <span class="sr-only">Toggle sidebar</span>
+            </button>
+
