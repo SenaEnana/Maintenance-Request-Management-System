@@ -22,3 +22,8 @@
             </a>
         </div>
 
+        <div class="flex items-center gap-3">
+            <x-layout.sub.user-avatar />
+        </div>
+    </nav>
+</div>
