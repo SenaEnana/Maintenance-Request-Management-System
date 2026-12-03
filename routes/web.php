@@ -8,3 +8,8 @@ use App\Livewire\JobTypeComponent;
 use App\Livewire\RequestComponent;
 use App\Livewire\RequestList;
 use App\Livewire\RequestTypeComponent;
+use App\Livewire\ServiceLocationComponent;
+use App\Livewire\TechnicianComponent;
+use App\Livewire\TechnicianList;
+use Illuminate\Support\Facades\Route;
+
