@@ -16,3 +16,6 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => config('fortify.middleware', ['web'])], base_path('routes/sub/fortify.php'));
 Route::group(['middleware' => config('jetstream.middleware', ['web'])], base_path('routes/sub/jetstream.php'));
 
+Route::get('/', fn () => redirect()->route('dashboard'));
+Route::view('/welcome', 'welcome')->name('welcome');
+
