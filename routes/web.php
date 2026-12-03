@@ -19,3 +19,7 @@ Route::group(['middleware' => config('jetstream.middleware', ['web'])], base_pat
 Route::get('/', fn () => redirect()->route('dashboard'));
 Route::view('/welcome', 'welcome')->name('welcome');
 
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
