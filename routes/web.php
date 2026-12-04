@@ -26,3 +26,6 @@ Route::middleware([
 ])->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
     Route::get('/customers', CustomerComponent::class)->name('customer-component');
+    Route::get('/customer-list', CustomerList::class)->name('customer-list');
+    Route::get('/technicians', TechnicianComponent::class)->name('technician-component');
+    Route::get('/technician-list', TechnicianList::class)->name('technician-list');
