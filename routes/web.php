@@ -33,3 +33,6 @@ Route::middleware([
     Route::get('/request-list', RequestList::class)->name('request-list');
     Route::get('/job-types', JobTypeComponent::class)->name('job-type-component');
     Route::get('/service-locations', ServiceLocationComponent::class)->name('service-location-component');
+    Route::get('/equipments', EquipmentComponent::class)->name('equipment-component');
+    Route::get('/request-types', RequestTypeComponent::class)->name('request-type-component');
+});
