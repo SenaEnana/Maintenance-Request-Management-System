@@ -29,3 +29,5 @@ Route::middleware([
     Route::get('/customer-list', CustomerList::class)->name('customer-list');
     Route::get('/technicians', TechnicianComponent::class)->name('technician-component');
     Route::get('/technician-list', TechnicianList::class)->name('technician-list');
+    Route::get('/requests', RequestComponent::class)->name('request-component');
+    Route::get('/request-list', RequestList::class)->name('request-list');
