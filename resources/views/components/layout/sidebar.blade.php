@@ -30,3 +30,10 @@
                     <x-layout.sub.sidebar-collapse-item label="{{ __('Service Locations') }}" route="/serviceLocation" />
                     <x-layout.sub.sidebar-collapse-item label="{{ __('Request Types') }}" route="/requestType" />
                 </x-layout.sub.sidebar-collapse>
+
+                <x-layout.sub.sidebar-collapse id="operations" label="{{ __('Operations') }}" icon="fa-solid fa-clipboard-list">
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('New Request') }}" route="/requests" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Add Customer') }}" route="/customers" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Add Technician') }}" route="/technicians" />
+                </x-layout.sub.sidebar-collapse>
+            </ul>
