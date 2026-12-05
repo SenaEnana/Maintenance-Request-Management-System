@@ -18,3 +18,9 @@
             </button>
         </div>
 
+        <div :class="$store.showSidebar.on ? 'lg:block' : 'lg:hidden'"
+             class="h-full overflow-y-auto px-3 py-4 bg-white dark:bg-slate-900">
+            <ul class="space-y-1.5">
+                <x-layout.sub.sidebar-item label="{{ __('Dashboard') }}" icon="fa-solid fa-gauge"
+                    route="{{ route('dashboard') }}" />
+
