@@ -24,3 +24,9 @@
                 <x-layout.sub.sidebar-item label="{{ __('Dashboard') }}" icon="fa-solid fa-gauge"
                     route="{{ route('dashboard') }}" />
 
+                <x-layout.sub.sidebar-collapse id="catalog" label="{{ __('Setup & Catalog') }}" icon="fa-solid fa-sliders">
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Job Types') }}" route="/jobTypes" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Equipment') }}" route="/equipments" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Service Locations') }}" route="/serviceLocation" />
+                    <x-layout.sub.sidebar-collapse-item label="{{ __('Request Types') }}" route="/requestType" />
+                </x-layout.sub.sidebar-collapse>
