@@ -37,3 +37,8 @@
                     <x-layout.sub.sidebar-collapse-item label="{{ __('Add Technician') }}" route="/technicians" />
                 </x-layout.sub.sidebar-collapse>
             </ul>
+
+            <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+                <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Directories
+                </p>
