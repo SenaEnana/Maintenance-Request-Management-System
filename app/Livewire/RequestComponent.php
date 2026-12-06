@@ -34,3 +34,10 @@ class RequestComponent extends Component
     {
         $this->loadOptions();
     }
+
+    protected function loadOptions(): void
+    {
+        $this->equipments = Equipment::orderBy('name')->get();
+        $this->requestTypes = RequestType::orderBy('name')->get();
+        $this->customers = Customer::orderBy('first_name')->get();
+    }
