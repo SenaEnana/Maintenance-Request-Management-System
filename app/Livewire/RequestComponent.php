@@ -55,3 +55,11 @@ class RequestComponent extends Component
             ...$validated,
             'status' => MaintenanceRequest::STATUS_PENDING,
         ]);
+
+        $this->reset(['customer_id', 'equipment_id', 'request_type_id', 'description']);
+        $this->loadOptions();
+
+        session()->flash('message', 'Maintenance request created successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Maintenance request created.');
+    }
+
