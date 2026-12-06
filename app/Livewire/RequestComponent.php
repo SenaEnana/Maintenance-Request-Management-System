@@ -41,3 +41,8 @@ class RequestComponent extends Component
         $this->requestTypes = RequestType::orderBy('name')->get();
         $this->customers = Customer::orderBy('first_name')->get();
     }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
