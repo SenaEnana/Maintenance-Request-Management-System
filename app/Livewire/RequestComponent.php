@@ -46,3 +46,12 @@ class RequestComponent extends Component
     {
         $this->validateOnly($propertyName);
     }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        MaintenanceRequest::create([
+            ...$validated,
+            'status' => MaintenanceRequest::STATUS_PENDING,
+        ]);
