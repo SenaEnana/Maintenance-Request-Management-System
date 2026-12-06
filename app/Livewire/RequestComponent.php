@@ -63,3 +63,12 @@ class RequestComponent extends Component
         $this->dispatch('toast', type: 'success', message: 'Maintenance request created.');
     }
 
+    public function render()
+    {
+        return view('livewire.request-component', [
+            'requests' => MaintenanceRequest::with(['equipment', 'requestType', 'customer'])
+                ->latest()
+                ->get(),
+        ])->layout('layouts.app');
+    }
+}
