@@ -47,3 +47,7 @@
                     <x-layout.sub.sidebar-item label="{{ __('Technicians') }}" icon="fa-solid fa-user-gear" route="/technicianList" />
                     <x-layout.sub.sidebar-item label="{{ __('Maintenance Requests') }}" icon="fa-solid fa-wrench" route="/requestList" />
                 </ul>
+            </div>
+        </div>
+    </aside>
+</div>
