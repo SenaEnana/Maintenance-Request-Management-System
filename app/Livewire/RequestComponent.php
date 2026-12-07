@@ -16,3 +16,7 @@ class RequestComponent extends Component
     public string $request_type_id = '';
     public string $description = '';
 
+    public Collection $equipments;
+    public Collection $requestTypes;
+    public Collection $customers;
+
