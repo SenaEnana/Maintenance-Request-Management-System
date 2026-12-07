@@ -42,3 +42,8 @@
                 <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Directories
                 </p>
+                <ul class="space-y-1.5">
+                    <x-layout.sub.sidebar-item label="{{ __('Customers') }}" icon="fa-solid fa-users" route="/customerList" />
+                    <x-layout.sub.sidebar-item label="{{ __('Technicians') }}" icon="fa-solid fa-user-gear" route="/technicianList" />
+                    <x-layout.sub.sidebar-item label="{{ __('Maintenance Requests') }}" icon="fa-solid fa-wrench" route="/requestList" />
+                </ul>
