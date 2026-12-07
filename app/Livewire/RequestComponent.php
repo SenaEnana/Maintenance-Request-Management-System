@@ -20,3 +20,12 @@ class RequestComponent extends Component
     public Collection $requestTypes;
     public Collection $customers;
 
+    protected function rules(): array
+    {
+        return [
+            'customer_id' => ['required', 'exists:customers,id'],
+            'equipment_id' => ['required', 'exists:equipments,id'],
+            'request_type_id' => ['required', 'exists:request_types,id'],
+            'description' => ['required', 'string', 'min:5'],
+        ];
+    }
