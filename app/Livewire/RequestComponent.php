@@ -29,3 +29,8 @@ class RequestComponent extends Component
             'description' => ['required', 'string', 'min:5'],
         ];
     }
+
+    public function mount(): void
+    {
+        $this->loadOptions();
+    }
