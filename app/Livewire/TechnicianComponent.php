@@ -2,62 +2,70 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
-use App\Models\Technician;
 use App\Models\JobType;
 use App\Models\Location;
+use App\Models\Technician;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
 
 class TechnicianComponent extends Component
 {
-    public $technician_id = '';
-    public $first_name = '';
-    public $last_name = '';
-    public $email = '';
-    public $phone = '';
-    public $job_type_id = '';
-    public $location_id = '';
+    public string $technician_id = '';
+    public string $first_name = '';
+    public string $last_name = '';
+    public string $email = '';
+    public string $phone = '';
+    public string $job_type_id = '';
+    public string $location_id = '';
 
-    protected $rules = [
-        'technician_id' => 'required|unique:technicians',
-        'first_name' => 'required',
-        'last_name' => 'required',
-        'email' => 'required|email',
-        'phone' => 'required|numeric',
-        'job_type_id' => 'required|exists:job_types,id',
-        'location_id' => 'required|exists:locations,id',
-    ];
-
-    public function updated($fields)
+    protected function rules(): array
     {
-        $this->validateOnly($fields);
+        return [
+            'technician_id' => ['required', 'string', 'max:50', Rule::unique('technicians', 'technician_id')],
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', Rule::unique('technicians', 'email')],
+            'phone' => ['required', 'string', 'min:7', 'max:25'],
+            'job_type_id' => ['required', 'exists:job_types,id'],
+            'location_id' => ['required', 'exists:locations,id'],
+        ];
     }
 
-    public function submit()
+    public function updated(string $propertyName): void
     {
-        $this->validate();
+        $this->validateOnly($propertyName);
+    }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
 
         Technician::create([
-            'technician_id' => $this->technician_id,
-            'first_name' => $this->first_name,
-            'last_name' => $this->last_name,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'job_type_id' => $this->job_type_id,
-            'location_id' => $this->location_id,
-            'password' => Hash::make('123'),
+            ...$validated,
+            'password' => Hash::make(Str::random(16)),
         ]);
 
-        session()->flash('message', 'New technician has been added successfully');
-        $this->reset();
+        $this->reset([
+            'technician_id',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+            'job_type_id',
+            'location_id',
+        ]);
+
+        session()->flash('message', 'Technician created successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Technician created successfully.');
     }
 
     public function render()
     {
-        $jobTypes = JobType::all();
-        $locations = Location::all();
-        $technicians = Technician::with(['location', 'jobType'])->get();
-        return view('livewire.technician-component', compact('jobTypes', 'locations', 'technicians'))->layout('layouts.app');
+        return view('livewire.technician-component', [
+            'jobTypes' => JobType::orderBy('name')->get(),
+            'locations' => Location::orderBy('name')->get(),
+        ])->layout('layouts.app');
     }
-    
 }
