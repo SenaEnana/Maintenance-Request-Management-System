@@ -2,42 +2,56 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\RequestType;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class RequestTypeComponent extends Component
 {
-    public $request_type_id = '';
-    public $name = '';
-    public $description = '';
-   
-    public function updated($fields){
-                $this->validateOnly($fields,[
-                'request_type_id' => 'required|unique:request_types',
-                'name' => 'required',
-                'description' => 'required',
-                ]);
-    }
-    public function submit()
+    use WithPagination;
+
+    public string $request_type_id = '';
+    public string $name = '';
+    public string $description = '';
+
+    protected function rules(): array
     {
-        $this->validate([
-            'request_type_id' => 'required|unique:request_types',
-            'name' => 'required',
-            'description' => 'required'
-        ]);
+        return [
+            'request_type_id' => ['required', 'string', 'max:50', Rule::unique('request_types', 'request_type_id')],
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['required', 'string', 'max:500'],
+        ];
+    }
 
-        RequestType::create([
-            'request_type_id' => $this->request_type_id,
-            'name' => $this->name,
-            'description' => $this->description,
-        ]);
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
 
-        session()->flash('message', 'New employee has been added successfully');
-        $this->reset();
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        RequestType::create($validated);
+
+        $this->reset(['request_type_id', 'name', 'description']);
+
+        session()->flash('message', 'Request type added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Request type added successfully.');
+    }
+
+    public function deleteRequestType(int $id): void
+    {
+        RequestType::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Request type removed.');
     }
 
     public function render()
     {
-        return view('livewire.request-type-component')->layout('layouts.app');
+        return view('livewire.request-type-component', [
+            'requestTypes' => RequestType::latest()->paginate(8),
+        ])->layout('layouts.app');
     }
 }
