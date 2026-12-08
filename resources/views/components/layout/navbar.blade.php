@@ -1,38 +1,29 @@
 <div x-data>
-    <nav
-        class="bg-white border-b border-gray-200 px-5 py-2.5 dark:bg-gray-800 dark:border-gray-700 fixed left-0 right-0 top-0 z-50">
-        <div class="flex flex-wrap justify-between items-center">
-            <div class="flex justify-start items-center">
-                <button data-drawer-target="drawer-navigation" data-drawer-toggle="drawer-navigation"
+    <nav class="fixed top-0 left-0 right-0 z-50 h-16 bg-white/95 backdrop-blur border-b border-slate-200 dark:bg-slate-900/95 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <button data-drawer-target="drawer-navigation" data-drawer-toggle="drawer-navigation"
                     aria-controls="drawer-navigation"
-                    class="p-2 mr-2 text-gray-600 rounded-lg cursor-pointer lg:hidden hover:text-gray-900 hover:bg-gray-100 focus:bg-gray-100 dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                    <svg class="w-5 h-5 text-gray-500 dark:text-white" aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M1 1h15M1 7h15M1 13h15" />
-                    </svg>
-                    <span class="sr-only">Toggle sidebar</span>
-                </button>
+                    class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden">
+                <i class="fas fa-bars text-base"></i>
+                <span class="sr-only">Toggle sidebar</span>
+            </button>
 
-                <button x-on:click="$store.showSidebar.toggle()"
-                    class="py-2 mr-5 text-gray-600 rounded-lg cursor-pointer hidden lg:block hover:text-gray-900 hover:bg-gray-100 focus:bg-gray-100 dark:focus:bg-gray-700 focus:ring-2 focus:ring-gray-100 dark:focus:ring-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">
-                    <svg class="w-5 h-5 text-gray-500 dark:text-white" aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M1 1h15M1 7h15M1 13h15" />
-                    </svg>
-                    <span class="sr-only">Toggle sidebar</span>
-                </button>
+            <button x-on:click="$store.showSidebar.toggle()"
+                    class="hidden lg:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+                <i class="fas fa-bars text-base"></i>
+                <span class="sr-only">Toggle sidebar</span>
+            </button>
 
-                <a href="/" class="hidden sm:flex items-center justify-between mr-4">
-                    <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">MRM</span>
-                </a>
-            </div>
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
+                <span class="h-8 w-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold">
+                    M
+                </span>
+                <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">MRM</span>
+            </a>
+        </div>
 
-            <div class="flex items-center lg:order-2">
-
-                <x-layout.sub.user-avatar />
-            </div>
+        <div class="flex items-center gap-3">
+            <x-layout.sub.user-avatar />
         </div>
     </nav>
 </div>
