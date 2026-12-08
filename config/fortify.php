@@ -78,6 +78,10 @@ return [
 
     'domain' => null,
 
+    'paths' => [
+    'login' => '/login',
+     ],
+
     /*
     |--------------------------------------------------------------------------
     | Fortify Routes Middleware
