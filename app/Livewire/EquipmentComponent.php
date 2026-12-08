@@ -2,40 +2,54 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Equipment;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class EquipmentComponent extends Component
 {
+    use WithPagination;
 
-    public $equipment_id = '';
-    public $name = '';
-   
-    public function updated($fields){
-                $this->validateOnly($fields,[
-                'equipment_id' => 'required|unique:equipments',
-                'name' => 'required',
+    public string $equipment_id = '';
+    public string $name = '';
 
-                ]);
-    }
-    public function submit()
+    protected function rules(): array
     {
-        $this->validate([
-            'equipment_id' => 'required|unique:equipments',
-            'name' => 'required',
-        ]);
+        return [
+            'equipment_id' => ['required', 'string', 'max:50', Rule::unique('equipments', 'equipment_id')],
+            'name' => ['required', 'string', 'max:150'],
+        ];
+    }
 
-        Equipment::create([
-            'equipment_id' => $this->equipment_id,
-            'name' => $this->name,
-        ]);
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
 
-        session()->flash('message', 'New employee has been added successfully');
-        $this->reset();
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        Equipment::create($validated);
+
+        $this->reset(['equipment_id', 'name']);
+
+        session()->flash('message', 'Equipment added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Equipment added successfully.');
+    }
+
+    public function deleteEquipment(int $id): void
+    {
+        Equipment::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Equipment removed.');
     }
 
     public function render()
     {
-        return view('livewire.equipment-component')->layout('layouts.app');
+        return view('livewire.equipment-component', [
+            'equipments' => Equipment::latest()->paginate(8),
+        ])->layout('layouts.app');
     }
 }
