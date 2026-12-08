@@ -2,43 +2,56 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Location;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class ServiceLocationComponent extends Component
 {
+    use WithPagination;
 
-    public $location_id = '';
-    public $name = '';
-    public $street = '';
+    public string $location_id = '';
+    public string $name = '';
+    public string $street = '';
 
-    public function updated($fields){
-                $this->validateOnly($fields,[
-                'location_id' => 'required|unique:locations',
-                'name' => 'required',
-                'street' => 'required',
-                ]);
-    }
-    public function submit()
+    protected function rules(): array
     {
-        $this->validate([
-            'location_id' => 'required|unique:locations',
-            'name' => 'required',
-            'street' => 'required',
-        ]);
+        return [
+            'location_id' => ['required', 'string', 'max:50', Rule::unique('locations', 'location_id')],
+            'name' => ['required', 'string', 'max:150'],
+            'street' => ['required', 'string', 'max:255'],
+        ];
+    }
 
-        Location::create([
-            'location_id' => $this->location_id,
-            'name' => $this->name,
-            'street' => $this->street,
-        ]);
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
 
-        session()->flash('message', 'New location has been added successfully');
-        $this->reset();
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        Location::create($validated);
+
+        $this->reset(['location_id', 'name', 'street']);
+
+        session()->flash('message', 'Service location added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Service location added successfully.');
+    }
+
+    public function deleteLocation(int $id): void
+    {
+        Location::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Service location removed.');
     }
 
     public function render()
     {
-        return view('livewire.service-location-component')->layout('layouts.app');
+        return view('livewire.service-location-component', [
+            'locations' => Location::latest()->paginate(8),
+        ])->layout('layouts.app');
     }
 }
