@@ -2,71 +2,73 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
-use App\Models\MaintenanceRequest;
-use App\Models\Equipment;
-use App\Models\RequestType;
 use App\Models\Customer;
+use App\Models\Equipment;
+use App\Models\MaintenanceRequest;
+use App\Models\RequestType;
+use Illuminate\Support\Collection;
+use Livewire\Component;
 
 class RequestComponent extends Component
 {
-    public $customer_id = '';
-    public $equipment_id = '';
-    public $request_type_id = '';
-    public $description = '';
-    public $equipments = [];
-    public $requestTypes = [];
-    public $customers = [];
+    public string $customer_id = '';
+    public string $equipment_id = '';
+    public string $request_type_id = '';
+    public string $description = '';
 
-    public function mount()
+    public Collection $equipments;
+    public Collection $requestTypes;
+    public Collection $customers;
+
+    protected function rules(): array
     {
-        $this->equipments = Equipment::all();
-        $this->requestTypes = RequestType::all();
-        $this->customers = Customer::all();
+        return [
+            'customer_id' => ['required', 'exists:customers,id'],
+            'equipment_id' => ['required', 'exists:equipments,id'],
+            'request_type_id' => ['required', 'exists:request_types,id'],
+            'description' => ['required', 'string', 'min:5'],
+        ];
     }
 
-    public function updated($fields)
+    public function mount(): void
     {
-        $this->validateOnly($fields, [
-            'customer_id' => 'required',
-            'equipment_id' => 'required',
-            'request_type_id' => 'required',
-            'description' => 'required',
-        ]);
+        $this->loadOptions();
     }
 
-    public function submit()
+    protected function loadOptions(): void
     {
-        $this->validate([
-            'customer_id' => 'required',
-            'equipment_id' => 'required',
-            'request_type_id' => 'required',
-            'description' => 'required',
-        ]);
+        $this->equipments = Equipment::orderBy('name')->get();
+        $this->requestTypes = RequestType::orderBy('name')->get();
+        $this->customers = Customer::orderBy('first_name')->get();
+    }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
 
         MaintenanceRequest::create([
-            'customer_id' => $this->customer_id,
-            'equipment_id' => $this->equipment_id,
-            'request_type_id' => $this->request_type_id,
-            'description' => $this->description,
+            ...$validated,
             'status' => MaintenanceRequest::STATUS_PENDING,
         ]);
 
-        session()->flash('message', 'New maintenance request has been added successfully');
-        $this->reset();
+        $this->reset(['customer_id', 'equipment_id', 'request_type_id', 'description']);
+        $this->loadOptions();
+
+        session()->flash('message', 'Maintenance request created successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Maintenance request created.');
     }
 
     public function render()
     {
-        $equipments = Equipment::all();
-        $requestTypes = RequestType::all();
-        $requests = MaintenanceRequest::with(['equipment', 'requestType', 'customer'])->get();
         return view('livewire.request-component', [
-            'equipments' => $this->equipments,
-            'requestTypes' => $this->requestTypes,
-            'customers' => $this->customers,
-            'requests' => $requests,
+            'requests' => MaintenanceRequest::with(['equipment', 'requestType', 'customer'])
+                ->latest()
+                ->get(),
         ])->layout('layouts.app');
     }
-    
 }
