@@ -2,58 +2,56 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Customer;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
 
 class CustomerComponent extends Component
 {
+    public string $customer_id = '';
+    public string $first_name = '';
+    public string $last_name = '';
+    public string $email = '';
+    public string $phone = '';
+    public string $location = '';
 
-    public $customer_id = '';
-    public $first_name = '';
-    public $last_name = '';
-    public $email = '';
-    public $phone = '';
-    public $location = '';
-   
-    public function updated($fields){
-                $this->validateOnly($fields,[
-                'customer_id' => 'required|unique:customers',
-                'first_name' => 'required',
-                'last_name' => 'required',
-                'email' => 'required|email',
-                'phone' => 'required|numeric',
-                'location' => 'required',
-                ]);
-    }
-    public function submit()
+    protected function rules(): array
     {
-        $this->validate([
-            'customer_id' => 'required|unique:customers',
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'email' => 'required|email',
-            'phone' => 'required|numeric',
-            'location' => 'required',
-        ]);
+        return [
+            'customer_id' => ['required', 'string', 'max:50', Rule::unique('customers', 'customer_id')],
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', Rule::unique('customers', 'email')],
+            'phone' => ['required', 'string', 'min:7', 'max:25'],
+            'location' => ['required', 'string', 'max:150'],
+        ];
+    }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
 
         Customer::create([
-            'customer_id' => $this->customer_id,
-            'first_name' => $this->first_name,
-            'last_name' => $this->last_name,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'location' => $this->location,
-            'password' => Hash::make('123'),
+            ...$validated,
+            'password' => Hash::make(Str::random(16)),
         ]);
 
-        session()->flash('message', 'New employee has been added successfully');
-        $this->reset();
+        $this->reset(['customer_id', 'first_name', 'last_name', 'email', 'phone', 'location']);
+
+        session()->flash('message', 'Customer created successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Customer created successfully.');
     }
 
     public function render()
     {
-        $customers = Customer::all();
-        return view('livewire.customer-component', ['customers' => $customers])->layout('layouts.app');
+        return view('livewire.customer-component')
+            ->layout('layouts.app');
     }
 }
