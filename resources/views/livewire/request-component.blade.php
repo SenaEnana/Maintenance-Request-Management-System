@@ -1,84 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Send Maintenance Request</title>
-    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-</head>
-<body>
-<div wire:ignore.self>
-    <div class="ms-3">
-        <p class="fs-4 text-dark ms-5 mt-5">
-            Submit request form
+<div class="max-w-3xl mx-auto space-y-6">
+    <div>
+        <h1 class="text-2xl font-semibold text-slate-900 dark:text-white">Submit Maintenance Request</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+            Log a new maintenance issue for a customer and piece of equipment.
         </p>
     </div>
-    <form wire:submit.prevent="submit" class="form-group rounded border col-6 ms-5 ms-4 bg-light container">
-        <div class="col-8 row">
 
-            <div>
-                <label class="text-dark float-start p-0 fs-5 m-1" for="customer_id">Customer</label>
-            </div>
-            <div class="form-group">
-                <select class="form-control text-dark fw-lighter fs-6 m-0 m-2 p-1" id="customer_id" wire:model='customer_id'>
-                    <option value="">Select Customer</option>
-                    @foreach($customers as $customer)
-                        <option value="{{ $customer->id }}">{{ $customer->first_name }}</option>
-                    @endforeach
-                </select>
-                @error('customer_id') 
-                <span class="text-danger fs-4">{{ $message }}</span> 
-                @enderror
-            </div>
+    @if (session()->has('message'))
+        <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-sm font-medium text-emerald-800 dark:text-emerald-200">
+            {{ session('message') }}
+        </div>
+    @endif
 
+    <form wire:submit.prevent="submit"
+          class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 space-y-5">
+        <div>
+            <label for="customer_id" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                Customer
+            </label>
+            <select id="customer_id"
+                    wire:model="customer_id"
+                    class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
+                <option value="">Select Customer</option>
+                @foreach($customers as $customer)
+                    <option value="{{ $customer->id }}">
+                        {{ $customer->first_name }} {{ $customer->last_name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('customer_id')
+                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="text-dark float-start p-0 fs-5 m-1" for="equipment_id">Equipment</label>
-            </div>
-            <div class="form-group">
-                <select class="form-control text-dark fw-lighter fs-6 m-0 m-2 p-1" id="equipment_id" wire:model='equipment_id'>
+                <label for="equipment_id" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    Equipment
+                </label>
+                <select id="equipment_id"
+                        wire:model="equipment_id"
+                        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
                     <option value="">Select Equipment</option>
                     @foreach($equipments as $equipment)
                         <option value="{{ $equipment->id }}">{{ $equipment->name }}</option>
                     @endforeach
                 </select>
-                @error('equipment_id') 
-                <span class="text-danger fs-4">{{ $message }}</span> 
-                @enderror  
+                @error('equipment_id')
+                    <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
-                <label class="text-dark float-start p-0 fs-5 m-1" for="request_type_id">Request Type</label>
-            </div>
-            <div class="form-group">
-                <select class="form-control text-dark fw-lighter fs-6 m-0 m-2 p-1" id="request_type_id" wire:model='request_type_id'>
+                <label for="request_type_id" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    Request Type
+                </label>
+                <select id="request_type_id"
+                        wire:model="request_type_id"
+                        class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
                     <option value="">Select Request Type</option>
                     @foreach($requestTypes as $requestType)
                         <option value="{{ $requestType->id }}">{{ $requestType->name }}</option>
                     @endforeach
                 </select>
-                @error('request_type_id') 
-                <span class="text-danger fs-4">{{ $message }}</span> 
-                @enderror  
+                @error('request_type_id')
+                    <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
             </div>
+        </div>
 
-            <div>
-                <label class="text-dark float-start p-0 fs-5 m-1" for="description">Description</label>
-            </div>
-            <div class="form-group">
-                <textarea placeholder="Enter description" class="form-control text-dark fw-lighter fs-6 m-0 m-2 p-1" id="description" wire:model='description'></textarea>
-                @error('description') 
-                <span class="text-danger fs-4">{{ $message }}</span> 
-                @enderror  
-            </div>
+        <div>
+            <label for="description" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                Description
+            </label>
+            <textarea id="description"
+                      rows="4"
+                      wire:model="description"
+                      placeholder="Describe the issue or maintenance needed..."
+                      class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"></textarea>
+            @error('description')
+                <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <div>
-                <button type="submit" class="btn btn-success col-12">Submit</button>
-            </div>
+        <div class="pt-2 flex items-center justify-end gap-3">
+            <a href="{{ route('request-list') }}"
+               class="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                Cancel
+            </a>
+            <button type="submit"
+                    wire:loading.attr="disabled"
+                    class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 disabled:opacity-50 transition">
+                <span wire:loading.remove wire:target="submit">Submit Request</span>
+                <span wire:loading wire:target="submit">Saving...</span>
+            </button>
         </div>
     </form>
 </div>
-</body>
-</html>
