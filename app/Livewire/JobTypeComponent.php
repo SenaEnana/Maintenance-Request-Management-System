@@ -2,44 +2,56 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\JobType;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class JobTypeComponent extends Component
 {
+    use WithPagination;
 
-    public $job_type_id = '';
-    public $name = '';
-    public $description = '';
-   
-    public function updated($fields){
-                $this->validateOnly($fields,[
-                'job_type_id' => 'required|unique:job_types',
-                'name' => 'required',
-                'description' => 'required',
-                ]);
-    }
-    public function submit()
+    public string $job_type_id = '';
+    public string $name = '';
+    public string $description = '';
+
+    protected function rules(): array
     {
-        $this->validate([
-            'job_type_id' => 'required|unique:job_types',
-            'name' => 'required',
-            'description' => 'required'
-        ]);
-
-        JobType::create([
-            'job_type_id' => $this->job_type_id,
-            'name' => $this->name,
-            'description' => $this->description,
-        ]);
-
-        session()->flash('message', 'New employee has been added successfully');
-        $this->reset();
+        return [
+            'job_type_id' => ['required', 'string', 'max:50', Rule::unique('job_types', 'job_type_id')],
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['required', 'string', 'max:500'],
+        ];
     }
 
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        JobType::create($validated);
+
+        $this->reset(['job_type_id', 'name', 'description']);
+
+        session()->flash('message', 'Job type added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Job type added successfully.');
+    }
+
+    public function deleteJobType(int $id): void
+    {
+        JobType::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Job type removed.');
+    }
 
     public function render()
     {
-        return view('livewire.job-type-component')->layout('layouts.app');
+        return view('livewire.job-type-component', [
+            'jobTypes' => JobType::latest()->paginate(8),
+        ])->layout('layouts.app');
     }
 }
