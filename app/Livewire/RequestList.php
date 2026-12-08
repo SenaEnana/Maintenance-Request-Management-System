@@ -23,24 +23,32 @@ class RequestList extends Component
         $this->resetPage();
     }
 
+    public function markCompleted(int $id): void
+    {
+        $request = MaintenanceRequest::findOrFail($id);
+        $request->update(['status' => 'Completed']);
+
+        $this->dispatch('toast', type: 'success', message: "Request #{$id} marked as completed.");
+    }
+
+    public function deleteRequest(int $id): void
+    {
+        MaintenanceRequest::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: "Request #{$id} removed.");
+    }
+
     public function render()
     {
         $requests = MaintenanceRequest::query()
             ->with(['customer', 'equipment', 'requestType'])
-            ->when($this->statusFilter !== 'all', function ($query) {
-                $query->where('status', $this->statusFilter);
-            })
+            ->when($this->statusFilter !== 'all', fn ($q) => $q->where('status', $this->statusFilter))
             ->when(trim($this->search) !== '', function ($query) {
                 $term = '%' . trim($this->search) . '%';
                 $query->where(function ($sub) use ($term) {
                     $sub->where('description', 'like', $term)
-                        ->orWhereHas('customer', function ($q) use ($term) {
-                            $q->where('first_name', 'like', $term)
-                                ->orWhere('last_name', 'like', $term);
-                        })
-                        ->orWhereHas('equipment', function ($q) use ($term) {
-                            $q->where('name', 'like', $term);
-                        });
+                        ->orWhereHas('customer', fn ($q) => $q->where('first_name', 'like', $term)->orWhere('last_name', 'like', $term))
+                        ->orWhereHas('equipment', fn ($q) => $q->where('name', 'like', $term));
                 });
             })
             ->latest()
