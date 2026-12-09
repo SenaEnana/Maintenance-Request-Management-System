@@ -22,3 +22,22 @@ class RequestList extends Component
     {
         $this->resetPage();
     }
+
+    public function render()
+    {
+        $requests = MaintenanceRequest::query()
+            ->with(['customer', 'equipment', 'requestType'])
+            ->when($this->statusFilter !== 'all', function ($query) {
+                $query->where('status', $this->statusFilter);
+            })
+            ->when(trim($this->search) !== '', function ($query) {
+                $term = '%' . trim($this->search) . '%';
+                $query->where(function ($sub) use ($term) {
+                    $sub->where('description', 'like', $term)
+                        ->orWhereHas('customer', function ($q) use ($term) {
+                            $q->where('first_name', 'like', $term)
+                                ->orWhere('last_name', 'like', $term);
+                        })
+                        ->orWhereHas('equipment', function ($q) use ($term) {
+                            $q->where('name', 'like', $term);
+                        });
