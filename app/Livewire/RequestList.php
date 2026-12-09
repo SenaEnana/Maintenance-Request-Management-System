@@ -41,3 +41,13 @@ class RequestList extends Component
                         ->orWhereHas('equipment', function ($q) use ($term) {
                             $q->where('name', 'like', $term);
                         });
+                });
+            })
+            ->latest()
+            ->paginate(10);
+
+        return view('livewire.request-list', [
+            'requests' => $requests,
+        ])->layout('layouts.app');
+    }
+}
