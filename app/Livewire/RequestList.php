@@ -17,3 +17,8 @@ class RequestList extends Component
     {
         $this->resetPage();
     }
+
+    public function updatingStatusFilter(): void
+    {
+        $this->resetPage();
+    }
