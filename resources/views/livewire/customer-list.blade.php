@@ -26,3 +26,17 @@
         </div>
     </div>
 
+    <!-- Customers Table -->
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">
+                    <tr>
+                        <th class="px-5 py-3 text-left font-medium">#</th>
+                        <th class="px-5 py-3 text-left font-medium">Name</th>
+                        <th class="px-5 py-3 text-left font-medium">Email</th>
+                        <th class="px-5 py-3 text-left font-medium">Phone</th>
+                        <th class="px-5 py-3 text-left font-medium">Location</th>
+                        <th class="px-5 py-3 text-right font-medium">Actions</th>
+                    </tr>
+                </thead>
