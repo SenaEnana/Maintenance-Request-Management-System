@@ -16,3 +16,10 @@ class CustomerList extends Component
     {
         $this->resetPage();
     }
+
+    public function deleteCustomer(int $id): void
+    {
+        Customer::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: "Customer #{$id} removed.");
+    }
