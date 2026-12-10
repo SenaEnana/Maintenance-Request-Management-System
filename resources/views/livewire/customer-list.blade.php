@@ -16,3 +16,13 @@
         <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
             Showing {{ $customers->total() }} {{ \Illuminate\Support\Str::plural('customer', $customers->total()) }}
         </p>
+
+        <div class="relative w-full sm:w-72">
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text"
+                   wire:model.live.debounce.300ms="search"
+                   placeholder="Search name, email, phone..."
+                   class="w-full pl-8 pr-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 outline-none">
+        </div>
+    </div>
+
