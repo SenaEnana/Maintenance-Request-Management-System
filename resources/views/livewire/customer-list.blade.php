@@ -40,3 +40,38 @@
                         <th class="px-5 py-3 text-right font-medium">Actions</th>
                     </tr>
                 </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                    @forelse ($customers as $customer)
+                        <tr wire:key="customer-{{ $customer->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                            <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">#{{ $customer->id }}</td>
+                            <td class="px-5 py-3.5 font-medium text-slate-900 dark:text-white whitespace-nowrap">
+                                {{ $customer->first_name }} {{ $customer->last_name }}
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                {{ $customer->email }}
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                {{ $customer->phone }}
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                                {{ $customer->location }}
+                            </td>
+                            <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
+                                <button type="button"
+                                        wire:click="deleteCustomer({{ $customer->id }})"
+                                        wire:confirm="Delete customer {{ $customer->first_name }} {{ $customer->last_name }}?"
+                                        class="inline-flex items-center rounded-lg bg-rose-50 dark:bg-rose-950/60 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
+                                    <i class="fas fa-trash-alt mr-1"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-10 text-center text-slate-500 dark:text-slate-400">
+                                No customers found in the database.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
