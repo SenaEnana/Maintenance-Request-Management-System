@@ -75,3 +75,11 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($customers->hasPages())
+            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+                {{ $customers->links() }}
+            </div>
+        @endif
+    </div>
+</div>
