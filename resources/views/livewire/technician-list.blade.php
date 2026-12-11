@@ -25,3 +25,18 @@
                    class="w-full pl-8 pr-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 outline-none">
         </div>
     </div>
+
+    <!-- Technicians Table -->
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">
+                    <tr>
+                        <th class="px-5 py-3 text-left font-medium">#</th>
+                        <th class="px-5 py-3 text-left font-medium">Name</th>
+                        <th class="px-5 py-3 text-left font-medium">Contact</th>
+                        <th class="px-5 py-3 text-left font-medium">Location</th>
+                        <th class="px-5 py-3 text-left font-medium">Job Type</th>
+                        <th class="px-5 py-3 text-right font-medium">Actions</th>
+                    </tr>
+                </thead>
