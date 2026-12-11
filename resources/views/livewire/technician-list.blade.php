@@ -40,3 +40,41 @@
                         <th class="px-5 py-3 text-right font-medium">Actions</th>
                     </tr>
                 </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                    @forelse ($technicians as $technician)
+                        <tr wire:key="technician-{{ $technician->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                            <td class="px-5 py-3.5 text-slate-500 font-mono text-xs">#{{ $technician->id }}</td>
+                            <td class="px-5 py-3.5 font-medium text-slate-900 dark:text-white whitespace-nowrap">
+                                {{ $technician->first_name }} {{ $technician->last_name }}
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <div class="text-slate-700 dark:text-slate-300">{{ $technician->email }}</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">{{ $technician->phone }}</div>
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                {{ optional($technician->location)->name ?? 'Unassigned' }}
+                            </td>
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="inline-flex items-center rounded-full bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                                    {{ optional($technician->jobType)->name ?? 'General' }}
+                                </span>
+                            </td>
+                            <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                <button type="button"
+                                        wire:click="deleteTechnician({{ $technician->id }})"
+                                        wire:confirm="Delete technician {{ $technician->first_name }} {{ $technician->last_name }}?"
+                                        class="inline-flex items-center rounded-lg bg-rose-50 dark:bg-rose-950/60 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
+                                    <i class="fas fa-trash-alt mr-1"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-10 text-center text-slate-500 dark:text-slate-400">
+                                No technicians found in the database.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
