@@ -23,3 +23,21 @@ class TechnicianList extends Component
 
         $this->dispatch('toast', type: 'info', message: "Technician #{$id} removed.");
     }
+
+    public function render()
+    {
+        $technicians = Technician::query()
+            ->with(['location', 'jobType'])
+            ->when(trim($this->search) !== '', function ($query) {
+                $term = '%' . trim($this->search) . '%';
+                $query->where(function ($sub) use ($term) {
+                    $sub->where('first_name', 'like', $term)
+                        ->orWhere('last_name', 'like', $term)
+                        ->orWhere('email', 'like', $term)
+                        ->orWhere('phone', 'like', $term)
+                        ->orWhereHas('location', fn ($q) => $q->where('name', 'like', $term))
+                        ->orWhereHas('jobType', fn ($q) => $q->where('name', 'like', $term));
+                });
+            })
+            ->latest()
+            ->paginate(10);
