@@ -21,3 +21,20 @@ class EquipmentComponent extends Component
             'name' => ['required', 'string', 'max:150'],
         ];
     }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        Equipment::create($validated);
+
+        $this->reset(['equipment_id', 'name']);
+
+        session()->flash('message', 'Equipment added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Equipment added successfully.');
+    }
