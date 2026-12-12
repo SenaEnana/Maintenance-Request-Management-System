@@ -17,3 +17,14 @@ class CustomerComponent extends Component
     public string $phone = '';
     public string $location = '';
 
+    protected function rules(): array
+    {
+        return [
+            'customer_id' => ['required', 'string', 'max:50', Rule::unique('customers', 'customer_id')],
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', Rule::unique('customers', 'email')],
+            'phone' => ['required', 'string', 'min:7', 'max:25'],
+            'location' => ['required', 'string', 'max:150'],
+        ];
+    }
