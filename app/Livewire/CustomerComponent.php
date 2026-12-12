@@ -48,3 +48,10 @@ class CustomerComponent extends Component
         session()->flash('message', 'Customer created successfully.');
         $this->dispatch('toast', type: 'success', message: 'Customer created successfully.');
     }
+
+    public function render()
+    {
+        return view('livewire.customer-component')
+            ->layout('layouts.app');
+    }
+}
