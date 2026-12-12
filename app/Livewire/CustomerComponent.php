@@ -28,3 +28,9 @@ class CustomerComponent extends Component
             'location' => ['required', 'string', 'max:150'],
         ];
     }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
