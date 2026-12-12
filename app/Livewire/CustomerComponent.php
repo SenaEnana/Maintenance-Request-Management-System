@@ -34,3 +34,17 @@ class CustomerComponent extends Component
         $this->validateOnly($propertyName);
     }
 
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        Customer::create([
+            ...$validated,
+            'password' => Hash::make(Str::random(16)),
+        ]);
+
+        $this->reset(['customer_id', 'first_name', 'last_name', 'email', 'phone', 'location']);
+
+        session()->flash('message', 'Customer created successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Customer created successfully.');
+    }
