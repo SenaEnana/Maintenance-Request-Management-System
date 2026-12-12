@@ -41,3 +41,9 @@ class TechnicianList extends Component
             })
             ->latest()
             ->paginate(10);
+
+        return view('livewire.technician-list', [
+            'technicians' => $technicians,
+        ])->layout('layouts.app');
+    }
+}
