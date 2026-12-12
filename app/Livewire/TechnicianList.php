@@ -16,3 +16,10 @@ class TechnicianList extends Component
     {
         $this->resetPage();
     }
+
+    public function deleteTechnician(int $id): void
+    {
+        Technician::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: "Technician #{$id} removed.");
+    }
