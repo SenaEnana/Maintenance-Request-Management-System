@@ -109,3 +109,9 @@
                 @enderror
             </div>
         </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+            <a href="{{ route('customer-list') }}"
+               class="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                Cancel
+            </a>
