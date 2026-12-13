@@ -20,3 +20,15 @@ class TechnicianComponent extends Component
     public string $job_type_id = '';
     public string $location_id = '';
 
+    protected function rules(): array
+    {
+        return [
+            'technician_id' => ['required', 'string', 'max:50', Rule::unique('technicians', 'technician_id')],
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', Rule::unique('technicians', 'email')],
+            'phone' => ['required', 'string', 'min:7', 'max:25'],
+            'job_type_id' => ['required', 'exists:job_types,id'],
+            'location_id' => ['required', 'exists:locations,id'],
+        ];
+    }
