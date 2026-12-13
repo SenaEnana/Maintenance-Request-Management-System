@@ -1,0 +1,14 @@
+<div class="max-w-3xl mx-auto space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+            <h1 class="text-2xl font-semibold text-slate-900 dark:text-white">Create Customer</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                Add a new customer profile for tracking equipment and maintenance requests.
+            </p>
+        </div>
+        <a href="{{ route('customer-list') }}"
+           class="inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+            <i class="fas fa-arrow-left mr-2 text-xs"></i> Back to List
+        </a>
+    </div>
+
