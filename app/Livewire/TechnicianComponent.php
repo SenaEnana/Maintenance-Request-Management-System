@@ -60,3 +60,12 @@ class TechnicianComponent extends Component
         session()->flash('message', 'Technician created successfully.');
         $this->dispatch('toast', type: 'success', message: 'Technician created successfully.');
     }
+
+    public function render()
+    {
+        return view('livewire.technician-component', [
+            'jobTypes' => JobType::orderBy('name')->get(),
+            'locations' => Location::orderBy('name')->get(),
+        ])->layout('layouts.app');
+    }
+}
