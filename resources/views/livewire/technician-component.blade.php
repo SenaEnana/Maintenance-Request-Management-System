@@ -49,3 +49,18 @@
                 @enderror
             </div>
         </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="first_name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    First Name
+                </label>
+                <input id="first_name"
+                       type="text"
+                       wire:model="first_name"
+                       placeholder="Enter first name"
+                       class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
+                @error('first_name')
+                    <p class="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
+            </div>
