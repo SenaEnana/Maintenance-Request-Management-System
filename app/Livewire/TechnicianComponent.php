@@ -32,3 +32,9 @@ class TechnicianComponent extends Component
             'location_id' => ['required', 'exists:locations,id'],
         ];
     }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
