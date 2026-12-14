@@ -11,3 +11,10 @@
             <i class="fas fa-arrow-left mr-2 text-xs"></i> Back to List
         </a>
     </div>
+
+    @if (session()->has('message'))
+        <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-sm font-medium text-emerald-800 dark:text-emerald-200">
+            {{ session('message') }}
+        </div>
+    @endif
+
