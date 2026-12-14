@@ -38,3 +38,12 @@ class TechnicianComponent extends Component
         $this->validateOnly($propertyName);
     }
 
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        Technician::create([
+            ...$validated,
+            'password' => Hash::make(Str::random(16)),
+        ]);
+
