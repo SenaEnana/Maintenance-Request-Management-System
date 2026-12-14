@@ -47,3 +47,16 @@ class TechnicianComponent extends Component
             'password' => Hash::make(Str::random(16)),
         ]);
 
+        $this->reset([
+            'technician_id',
+            'first_name',
+            'last_name',
+            'email',
+            'phone',
+            'job_type_id',
+            'location_id',
+        ]);
+
+        session()->flash('message', 'Technician created successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Technician created successfully.');
+    }
