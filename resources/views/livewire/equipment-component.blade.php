@@ -12,3 +12,23 @@
         </div>
     @endif
 
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Add Form -->
+        <form wire:submit.prevent="submit"
+              class="lg:col-span-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-4">
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">Add Equipment</h2>
+
+            <div>
+                <label for="equipment_id" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    Equipment ID
+                </label>
+                <input id="equipment_id"
+                       type="text"
+                       wire:model="equipment_id"
+                       placeholder="e.g. EQ-101"
+                       class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
+                @error('equipment_id')
+                    <p class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                @enderror
+            </div>
+
