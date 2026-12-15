@@ -45,3 +45,11 @@
                     <p class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
                 @enderror
             </div>
+
+            <button type="submit"
+                    wire:loading.attr="disabled"
+                    class="w-full inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 disabled:opacity-50 transition">
+                <span wire:loading.remove wire:target="submit">Save Equipment</span>
+                <span wire:loading wire:target="submit">Saving...</span>
+            </button>
+        </form>
