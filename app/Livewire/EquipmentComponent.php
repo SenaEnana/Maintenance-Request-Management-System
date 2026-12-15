@@ -38,3 +38,11 @@ class EquipmentComponent extends Component
         session()->flash('message', 'Equipment added successfully.');
         $this->dispatch('toast', type: 'success', message: 'Equipment added successfully.');
     }
+
+    public function deleteEquipment(int $id): void
+    {
+        Equipment::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Equipment removed.');
+    }
+
