@@ -69,3 +69,15 @@
                             <th class="px-5 py-3 text-right font-medium">Action</th>
                         </tr>
                     </thead>
+                    <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                        @forelse ($equipments as $item)
+                            <tr wire:key="equipment-{{ $item->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                                <td class="px-5 py-3 font-mono text-xs text-slate-500">{{ $item->equipment_id }}</td>
+                                <td class="px-5 py-3 font-medium text-slate-900 dark:text-white">{{ $item->name }}</td>
+                                <td class="px-5 py-3 text-right">
+                                    <button type="button"
+                                            wire:click="deleteEquipment({{ $item->id }})"
+                                            wire:confirm="Delete {{ $item->name }}?"
+                                            class="inline-flex items-center rounded-lg bg-rose-50 dark:bg-rose-950/60 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
