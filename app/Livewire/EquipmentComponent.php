@@ -46,3 +46,10 @@ class EquipmentComponent extends Component
         $this->dispatch('toast', type: 'info', message: 'Equipment removed.');
     }
 
+    public function render()
+    {
+        return view('livewire.equipment-component', [
+            'equipments' => Equipment::latest()->paginate(8),
+        ])->layout('layouts.app');
+    }
+}
