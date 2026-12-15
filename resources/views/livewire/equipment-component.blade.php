@@ -60,3 +60,12 @@
                 <h2 class="text-base font-semibold text-slate-900 dark:text-white">Registered Equipment</h2>
             </div>
 
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                    <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">
+                        <tr>
+                            <th class="px-5 py-3 text-left font-medium">Code</th>
+                            <th class="px-5 py-3 text-left font-medium">Name</th>
+                            <th class="px-5 py-3 text-right font-medium">Action</th>
+                        </tr>
+                    </thead>
