@@ -101,3 +101,22 @@
                                     </button>
                                 </td>
                             </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">
+                                    No job types added yet.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if ($jobTypes->hasPages())
+                <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+                    {{ $jobTypes->links() }}
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
