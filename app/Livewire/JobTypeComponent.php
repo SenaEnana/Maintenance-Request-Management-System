@@ -23,3 +23,8 @@ class JobTypeComponent extends Component
             'description' => ['required', 'string', 'max:500'],
         ];
     }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
