@@ -40,3 +40,10 @@ class JobTypeComponent extends Component
         session()->flash('message', 'Job type added successfully.');
         $this->dispatch('toast', type: 'success', message: 'Job type added successfully.');
     }
+
+    public function deleteJobType(int $id): void
+    {
+        JobType::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Job type removed.');
+    }
