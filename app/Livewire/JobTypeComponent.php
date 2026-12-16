@@ -47,3 +47,11 @@ class JobTypeComponent extends Component
 
         $this->dispatch('toast', type: 'info', message: 'Job type removed.');
     }
+
+    public function render()
+    {
+        return view('livewire.job-type-component', [
+            'jobTypes' => JobType::latest()->paginate(8),
+        ])->layout('layouts.app');
+    }
+}
