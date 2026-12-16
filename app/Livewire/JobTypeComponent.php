@@ -28,3 +28,15 @@ class JobTypeComponent extends Component
     {
         $this->validateOnly($propertyName);
     }
+
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        JobType::create($validated);
+
+        $this->reset(['job_type_id', 'name', 'description']);
+
+        session()->flash('message', 'Job type added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Job type added successfully.');
+    }
