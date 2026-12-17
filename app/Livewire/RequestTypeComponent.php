@@ -29,3 +29,15 @@ class RequestTypeComponent extends Component
         $this->validateOnly($propertyName);
     }
 
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        RequestType::create($validated);
+
+        $this->reset(['request_type_id', 'name', 'description']);
+
+        session()->flash('message', 'Request type added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Request type added successfully.');
+    }
+
