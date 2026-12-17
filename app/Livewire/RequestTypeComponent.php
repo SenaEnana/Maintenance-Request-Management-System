@@ -41,3 +41,9 @@ class RequestTypeComponent extends Component
         $this->dispatch('toast', type: 'success', message: 'Request type added successfully.');
     }
 
+    public function deleteRequestType(int $id): void
+    {
+        RequestType::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Request type removed.');
+    }
