@@ -84,3 +84,18 @@
                             <th class="px-5 py-3 text-right font-medium">Action</th>
                         </tr>
                     </thead>
+                    <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                        @forelse ($requestTypes as $requestType)
+                            <tr wire:key="request-type-{{ $requestType->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                                <td class="px-5 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{{ $requestType->request_type_id }}</td>
+                                <td class="px-5 py-3 font-medium text-slate-900 dark:text-white whitespace-nowrap">{{ $requestType->name }}</td>
+                                <td class="px-5 py-3 text-slate-600 dark:text-slate-300 max-w-xs truncate" title="{{ $requestType->description }}">
+                                    {{ $requestType->description }}
+                                </td>
+                                <td class="px-5 py-3 text-right whitespace-nowrap">
+                                    <button type="button"
+                                            wire:click="deleteRequestType({{ $requestType->id }})"
+                                            wire:confirm="Delete request type {{ $requestType->name }}?"
+                                            class="inline-flex items-center rounded-lg bg-rose-50 dark:bg-rose-950/60 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
