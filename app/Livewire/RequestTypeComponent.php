@@ -47,3 +47,11 @@ class RequestTypeComponent extends Component
 
         $this->dispatch('toast', type: 'info', message: 'Request type removed.');
     }
+
+    public function render()
+    {
+        return view('livewire.request-type-component', [
+            'requestTypes' => RequestType::latest()->paginate(8),
+        ])->layout('layouts.app');
+    }
+}
