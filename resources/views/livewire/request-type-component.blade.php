@@ -67,3 +67,20 @@
                 <span wire:loading wire:target="submit">Saving...</span>
             </button>
         </form>
+
+        <!-- Existing Items Table -->
+        <div class="lg:col-span-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800">
+                <h2 class="text-base font-semibold text-slate-900 dark:text-white">Registered Request Types</h2>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                    <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">
+                        <tr>
+                            <th class="px-5 py-3 text-left font-medium">Code</th>
+                            <th class="px-5 py-3 text-left font-medium">Name</th>
+                            <th class="px-5 py-3 text-left font-medium">Description</th>
+                            <th class="px-5 py-3 text-right font-medium">Action</th>
+                        </tr>
+                    </thead>
