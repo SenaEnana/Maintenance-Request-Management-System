@@ -23,3 +23,9 @@ class ServiceLocationComponent extends Component
             'street' => ['required', 'string', 'max:255'],
         ];
     }
+
+    public function updated(string $propertyName): void
+    {
+        $this->validateOnly($propertyName);
+    }
+
