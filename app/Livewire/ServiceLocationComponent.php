@@ -48,3 +48,10 @@ class ServiceLocationComponent extends Component
         $this->dispatch('toast', type: 'info', message: 'Service location removed.');
     }
 
+    public function render()
+    {
+        return view('livewire.service-location-component', [
+            'locations' => Location::latest()->paginate(8),
+        ])->layout('layouts.app');
+    }
+}
