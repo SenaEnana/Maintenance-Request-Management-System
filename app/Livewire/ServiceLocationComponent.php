@@ -15,3 +15,11 @@ class ServiceLocationComponent extends Component
     public string $name = '';
     public string $street = '';
 
+    protected function rules(): array
+    {
+        return [
+            'location_id' => ['required', 'string', 'max:50', Rule::unique('locations', 'location_id')],
+            'name' => ['required', 'string', 'max:150'],
+            'street' => ['required', 'string', 'max:255'],
+        ];
+    }
