@@ -40,3 +40,11 @@ class ServiceLocationComponent extends Component
         session()->flash('message', 'Service location added successfully.');
         $this->dispatch('toast', type: 'success', message: 'Service location added successfully.');
     }
+
+    public function deleteLocation(int $id): void
+    {
+        Location::findOrFail($id)->delete();
+
+        $this->dispatch('toast', type: 'info', message: 'Service location removed.');
+    }
+
