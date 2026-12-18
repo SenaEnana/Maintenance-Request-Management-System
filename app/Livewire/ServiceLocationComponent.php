@@ -29,3 +29,14 @@ class ServiceLocationComponent extends Component
         $this->validateOnly($propertyName);
     }
 
+    public function submit(): void
+    {
+        $validated = $this->validate();
+
+        Location::create($validated);
+
+        $this->reset(['location_id', 'name', 'street']);
+
+        session()->flash('message', 'Service location added successfully.');
+        $this->dispatch('toast', type: 'success', message: 'Service location added successfully.');
+    }
