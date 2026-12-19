@@ -84,3 +84,10 @@
                             <th class="px-5 py-3 text-right font-medium">Action</th>
                         </tr>
                     </thead>
+                    <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                        @forelse ($locations as $location)
+                            <tr wire:key="location-{{ $location->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                                <td class="px-5 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{{ $location->location_id }}</td>
+                                <td class="px-5 py-3 font-medium text-slate-900 dark:text-white whitespace-nowrap">{{ $location->name }}</td>
+                                <td class="px-5 py-3 text-slate-600 dark:text-slate-300">{{ $location->street }}</td>
+                                <td class="px-5 py-3 text-right whitespace-nowrap">
