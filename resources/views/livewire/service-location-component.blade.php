@@ -110,3 +110,11 @@
                 </table>
             </div>
 
+            @if ($locations->hasPages())
+                <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+                    {{ $locations->links() }}
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
