@@ -13,7 +13,6 @@
     @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <!-- Add Form -->
         <form wire:submit.prevent="submit"
               class="lg:col-span-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-4">
             <h2 class="text-base font-semibold text-slate-900 dark:text-white">Add Service Location</h2>
