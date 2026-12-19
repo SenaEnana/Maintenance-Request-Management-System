@@ -68,7 +68,6 @@
             </button>
         </form>
 
-        <!-- Existing Items Table -->
         <div class="lg:col-span-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800">
                 <h2 class="text-base font-semibold text-slate-900 dark:text-white">Registered Service Locations</h2>
